@@ -1,0 +1,42 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_NAME: docusaurus
+  IMAGE_TAG: registry.gitlab.com/bechirbaaziz/argocd/$APP_NAME:$CI_COMMIT_SHORT_SHA
+
+#Build Stage
+docker-build:
+  stage: build
+  image: docker
+  services:
+    - docker:dind
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - docker build -t $IMAGE_TAG .
+    - docker tag $IMAGE_TAG $BRANCH_TAG
+    - docker push $IMAGE_TAG
+    - docker push $BRANCH_TAG
+
+#Deploy Stage
+update_helm_chart:
+  stage: deploy
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update && apt-get install -y openssh-client git
+    - mkdir -p /root/.ssh
+    - echo "$SSH_PRIVATE_KEY" > /root/.ssh/id_rsa
+    - chmod 600 /root/.ssh/id_rsa
+    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
+    - eval $(ssh-agent -s)
+    - ssh-add /root/.ssh/id_rsa
+    - git config --global user.email "gitlab-ci@gmail.com"
+    - git config --global user.name "gitlab-ci"
+    - git clone git@gitlab.com:bechirbaaziz/manifest-repo.git
+  script:
+    - cd manifest-repo
+    - sed -i "s/docusaurus:.*/docusaurus:${CI_COMMIT_SHORT_SHA}/g" values.yaml
+    - git add values.yaml
+    - git commit -am "Update Image"
+    - git push

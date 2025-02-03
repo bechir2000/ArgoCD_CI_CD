@@ -4,11 +4,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
     <title>Welcome - CI/CD GitLab with Argo CD</title>
+    <link rel="shortcut icon" href="/assets/favicon.ico">
     <style>
         body {
             font-family: Arial, sans-serif;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
@@ -17,20 +17,18 @@
             text-align: center;
             margin: 0;
         }
-        .logo {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            width: 50px;
-            height: auto;
-        }
         .container {
             max-width: 800px;
             padding: 30px;
             background: rgba(0, 0, 0, 0.7);
             border-radius: 15px;
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-            margin-bottom: 20px;
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 10px;
+            width: 80px; /* Adjust as needed */
+            height: auto;
         }
         h1 {
             font-size: 2em;
@@ -60,26 +58,9 @@
         .cta button:hover {
             background-color: #e6b800;
         }
-        .image-container {
-            max-width: 800px;
-            height: 300px; /* Adjust height as needed */
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .image-container img {
-            max-width: 100%;
-            max-height: 100%;
-            border-radius: 15px;
-        }
     </style>
 </head>
 <body>
-    <img src="/images/argo_logo.png" alt="Logo" class="logo">
-
     <div class="container">
         <h1>Welcome to the Project CI/CD GitLab with Argo CD!</h1>
         <p>This work was elaborated by <span class="highlight">BAAZIZ Bechir</span> and <span class="highlight">BOUSLAMA Marouan</span>.</p>
@@ -91,14 +72,10 @@
             <li>ArgoCD is successfully working.</li>
             <li>Your resources have been allocated.</li>
         </ul>
-        <p>Once you push a change here, everything will be triggered automatically: your work will be pushed to the Main project in your branch and ArgoCD will deploy your work!</p>
+        <p>Once you push a change here, everything will be triggered automatically : your work will be pushed to the Main project in your branch and ArgoCD will deploy your work!</p>
         <div class="cta">
             <button>Got it!</button>
         </div>
-    </div>
-
-    <div class="image-container">
-        <img src="/images/argocd.png" alt="Project Image">
     </div>
 </body>
 </html>

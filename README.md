@@ -1,5 +1,9 @@
 # Welcome to the Project CI/CD GitLab with Argo CD!
 
+
+![deploy](images/cicd-gitops.png)
+
+
 ## What is GitOps ?
 GitOps is a methodology in which Git is at the heart of the delivery automation process. It acts as a “source of truth”, and will be coupled with programs to continually compare the current infrastructure with that described in the Git repository.
 
@@ -60,10 +64,6 @@ The runner securely interacts with our GitLab repository using SSH for authentic
 Now that we updated the Docker tag, and since **ArgoCD** monitors the **Helm chart**, this modification will be detected and will pull the new Docker image and sync the deployment in the Kubernetes cluster.
 
 ![deploy](images/deploy.png)
-
-Now, if we go back to our machine, we can see that the app has been successfully deployed.
-
-![deploy_term](images/deploy_terminal.png)
 
 ## Pipeline Breakdown
 ### 1. **Build Stage** 

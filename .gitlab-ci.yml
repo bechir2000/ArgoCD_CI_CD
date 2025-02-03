@@ -4,7 +4,7 @@ stages:
 
 variables:
   APP_NAME: docusaurus
-  IMAGE_TAG: registry.gitlab.com/bechirbaaziz/argocd/$APP_NAME:$CI_COMMIT_SHORT_SHA
+  IMAGE_TAG: registry.gitlab.com/bechirbaaziz/ansible-test/$APP_NAME:$CI_COMMIT_SHORT_SHA
   BRANCH_TAG: registry.gitlab.com/bechirbaaziz/ansible-test/$APP_NAME:$CI_COMMIT_REF_NAME
 
 
@@ -36,9 +36,9 @@ update_helm_chart:
     - ssh-add /root/.ssh/id_rsa
     - git config --global user.email "gitlab-ci@gmail.com"
     - git config --global user.name "gitlab-ci"
-    - git clone git@gitlab.com:bechirbaaziz/manifest-repo.git
+    - git clone git@gitlab.com:bechirbaaziz/manifest-test.git
   script:
-    - cd manifest-repo
+    - cd manifest-test
     - sed -i "s/docusaurus:.*/docusaurus:${CI_COMMIT_SHORT_SHA}/g" values.yaml
     - git add values.yaml
     - git commit -am "Update Image"

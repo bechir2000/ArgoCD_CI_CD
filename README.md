@@ -1,7 +1,7 @@
 # Welcome to the Project CI/CD GitLab with Argo CD!
 
 
-![deploy](images/cicd-gitops.png)
+![deploy](images/argocd.png)
 
 
 ## What is GitOps ?

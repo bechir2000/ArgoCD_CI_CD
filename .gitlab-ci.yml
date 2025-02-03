@@ -5,6 +5,9 @@ stages:
 variables:
   APP_NAME: docusaurus
   IMAGE_TAG: registry.gitlab.com/bechirbaaziz/argocd/$APP_NAME:$CI_COMMIT_SHORT_SHA
+  BRANCH_TAG: registry.gitlab.com/bechirbaaziz/ansible-test/$APP_NAME:$CI_COMMIT_REF_NAME
+
+
 
 #Build Stage
 docker-build:

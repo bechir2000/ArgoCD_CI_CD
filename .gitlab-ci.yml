@@ -42,5 +42,7 @@ update_helm_chart:
     - sed -i "s/docusaurus:.*/docusaurus:${CI_COMMIT_SHORT_SHA}/g" values.yaml
     - git add values.yaml
     - git commit -am "Update Image"
-    - git checkout -b $CI_COMMIT_REF_NAME
+    - git fetch origin $CI_COMMIT_REF_NAME  # Fetch latest changes
+    - git checkout -b $CI_COMMIT_REF_NAME origin/$CI_COMMIT_REF_NAME || git checkout -b $CI_COMMIT_REF_NAME
+    - git pull --rebase origin $CI_COMMIT_REF_NAME  # Ensure branch is up to date
     - git push origin $CI_COMMIT_REF_NAME

@@ -43,4 +43,4 @@ update_helm_chart:
     - git add values.yaml
     - git commit -am "Update Image"
     - git checkout -b $CI_COMMIT_REF_NAME
-    - git push
+    - git push origin $CI_COMMIT_REF_NAME

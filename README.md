@@ -119,3 +119,15 @@ The **Update Helm Chart Stage** ensures that the Helm chart's `values.yaml` file
     - After updating the `values.yaml` file, the pipeline stages the changes (`git add values.yaml`) and commits them with a message (`git commit -am "Update Image"`):
     - Finally, the pipeline pushes the changes back to the GitLab repository.
       This triggers Argo CD to detect the change in the repository and automatically sync the deployment in the Kubernetes cluster, ensuring that the Kubernetes environment is updated with the latest Docker image version.
+
+## Final result :
+You will be able to see this Welcome page : 
+![deploy](images/home.png)
+
+#### That means : 
+You already have a branch with your name in the Main-project repository.\
+You successfully cloned the Main-project and now you can start working on your branch.\
+You successfully cloned the manifest project to deploy Helm chart.\
+ArgoCD is successfully working.\
+Your resources have been allocated.\
+Once you push a change here, everything will be triggered automatically : your work will be pushed to the Main project in your branch and ArgoCD will deploy these chaneges !
